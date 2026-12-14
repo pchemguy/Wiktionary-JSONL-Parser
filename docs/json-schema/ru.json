@@ -1,0 +1,626 @@
+{
+  "$defs": {
+    "AltForm": {
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word"
+      ],
+      "title": "AltForm",
+      "type": "object"
+    },
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "bold_text_offsets": {
+          "default": [],
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Bold Text Offsets",
+          "type": "array"
+        },
+        "bold_translation_offsets": {
+          "default": [],
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Bold Translation Offsets",
+          "type": "array"
+        },
+        "ref": {
+          "default": "",
+          "description": "Example reference, combine data like author and title",
+          "title": "Ref",
+          "type": "string"
+        },
+        "text": {
+          "description": "Example usage sentence",
+          "title": "Text",
+          "type": "string"
+        },
+        "translation": {
+          "default": "",
+          "description": "Russian translation of the example sentence",
+          "title": "Translation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "Form": {
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "title": "Form",
+          "type": "string"
+        },
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "form"
+      ],
+      "title": "Form",
+      "type": "object"
+    },
+    "Hyphenation": {
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Parts",
+          "type": "array"
+        },
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "title": "Hyphenation",
+      "type": "object"
+    },
+    "Linkage": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "sense": {
+          "default": "",
+          "title": "Sense",
+          "type": "string"
+        },
+        "sense_index": {
+          "default": 0,
+          "description": "Number of the definition, start from 1",
+          "minimum": 0,
+          "title": "Sense Index",
+          "type": "integer"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "word": {
+          "default": "",
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "title": "Linkage",
+      "type": "object"
+    },
+    "Sense": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "examples": {
+          "default": [],
+          "description": "List of examples",
+          "items": {
+            "$ref": "#/$defs/Example"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "form_of": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AltForm"
+          },
+          "title": "Form Of",
+          "type": "array"
+        },
+        "glosses": {
+          "default": [],
+          "description": "Gloss string for the word sense. This has been cleaned, and should be straightforward text with no tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Glosses",
+          "type": "array"
+        },
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "description": "List of tags affecting the word sense.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "topics": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        }
+      },
+      "title": "Sense",
+      "type": "object"
+    },
+    "Sound": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "default": "",
+          "description": "Audio file name",
+          "title": "Audio",
+          "type": "string"
+        },
+        "flac_url": {
+          "default": "",
+          "title": "Flac Url",
+          "type": "string"
+        },
+        "homophones": {
+          "default": [],
+          "description": "Words with same pronunciation",
+          "items": {
+            "type": "string"
+          },
+          "title": "Homophones",
+          "type": "array"
+        },
+        "ipa": {
+          "default": "",
+          "description": "International Phonetic Alphabet",
+          "title": "Ipa",
+          "type": "string"
+        },
+        "mp3_url": {
+          "default": "",
+          "title": "Mp3 Url",
+          "type": "string"
+        },
+        "oga_url": {
+          "default": "",
+          "title": "Oga Url",
+          "type": "string"
+        },
+        "ogg_url": {
+          "default": "",
+          "title": "Ogg Url",
+          "type": "string"
+        },
+        "opus_url": {
+          "default": "",
+          "title": "Opus Url",
+          "type": "string"
+        },
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "rhymes": {
+          "default": "",
+          "title": "Rhymes",
+          "type": "string"
+        },
+        "tags": {
+          "default": [],
+          "description": "Specifying the variant of the pronunciation",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "wav_url": {
+          "default": "",
+          "title": "Wav Url",
+          "type": "string"
+        }
+      },
+      "title": "Sound",
+      "type": "object"
+    },
+    "Translation": {
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "description": "Localized language name of the translation term",
+          "title": "Lang",
+          "type": "string"
+        },
+        "lang_code": {
+          "default": "",
+          "description": "Wiktionary language code of the translation term",
+          "title": "Lang Code",
+          "type": "string"
+        },
+        "other": {
+          "default": "",
+          "title": "Other",
+          "type": "string"
+        },
+        "raw_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Tags",
+          "type": "array"
+        },
+        "roman": {
+          "default": "",
+          "description": "Romanization of the word",
+          "title": "Roman",
+          "type": "string"
+        },
+        "sense": {
+          "default": "",
+          "description": "An optional gloss describing the sense translated",
+          "title": "Sense",
+          "type": "string"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "word": {
+          "description": "Translation term",
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word",
+        "lang"
+      ],
+      "title": "Translation",
+      "type": "object"
+    }
+  },
+  "$id": "https://kaikki.org/ru.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "WordEntry is a dictionary containing lexical information of a single word extracted from Wiktionary with wiktextract.",
+  "properties": {
+    "anagrams": {
+      "default": [],
+      "description": "List of anagrams",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Anagrams",
+      "type": "array"
+    },
+    "antonyms": {
+      "default": [],
+      "description": "List of antonyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Antonyms",
+      "type": "array"
+    },
+    "categories": {
+      "default": [],
+      "description": "list of non-disambiguated categories for the word",
+      "items": {
+        "type": "string"
+      },
+      "title": "Categories",
+      "type": "array"
+    },
+    "coordinate_terms": {
+      "default": [],
+      "description": "List of coordinate terms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Coordinate Terms",
+      "type": "array"
+    },
+    "derived": {
+      "default": [],
+      "description": "List of derived terms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Derived",
+      "type": "array"
+    },
+    "etymology_texts": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Etymology Texts",
+      "type": "array"
+    },
+    "forms": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Form"
+      },
+      "title": "Forms",
+      "type": "array"
+    },
+    "holonyms": {
+      "default": [],
+      "description": "List of holonyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Holonyms",
+      "type": "array"
+    },
+    "hypernyms": {
+      "default": [],
+      "description": "List of hypernyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Hypernyms",
+      "type": "array"
+    },
+    "hyphenations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Hyphenation"
+      },
+      "title": "Hyphenations",
+      "type": "array"
+    },
+    "hyponyms": {
+      "default": [],
+      "description": "List of hyponyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Hyponyms",
+      "type": "array"
+    },
+    "lang": {
+      "description": "Localized language name of the word",
+      "examples": [
+        "Русский"
+      ],
+      "title": "Lang",
+      "type": "string"
+    },
+    "lang_code": {
+      "description": "Wiktionary language code",
+      "examples": [
+        "ru"
+      ],
+      "title": "Lang Code",
+      "type": "string"
+    },
+    "literal_meaning": {
+      "default": "",
+      "title": "Literal Meaning",
+      "type": "string"
+    },
+    "meronyms": {
+      "default": [],
+      "description": "List of meronyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Meronyms",
+      "type": "array"
+    },
+    "metagrams": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Metagrams",
+      "type": "array"
+    },
+    "pos": {
+      "default": "",
+      "description": "Part of speech type",
+      "title": "Pos",
+      "type": "string"
+    },
+    "pos_title": {
+      "default": "",
+      "description": "Original POS title",
+      "title": "Pos Title",
+      "type": "string"
+    },
+    "proverbs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Proverbs",
+      "type": "array"
+    },
+    "raw_tags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Raw Tags",
+      "type": "array"
+    },
+    "related": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Related",
+      "type": "array"
+    },
+    "senses": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Sense"
+      },
+      "title": "Senses",
+      "type": "array"
+    },
+    "sounds": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Sound"
+      },
+      "title": "Sounds",
+      "type": "array"
+    },
+    "synonyms": {
+      "default": [],
+      "description": "List of synonyms",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Synonyms",
+      "type": "array"
+    },
+    "tags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "translations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Translation"
+      },
+      "title": "Translations",
+      "type": "array"
+    },
+    "variants": {
+      "default": [],
+      "description": "List of variants",
+      "items": {
+        "$ref": "#/$defs/Linkage"
+      },
+      "title": "Variants",
+      "type": "array"
+    },
+    "word": {
+      "description": "word string",
+      "title": "Word",
+      "type": "string"
+    }
+  },
+  "required": [
+    "word",
+    "lang_code",
+    "lang"
+  ],
+  "title": "Russian Wiktionary",
+  "type": "object"
+}
